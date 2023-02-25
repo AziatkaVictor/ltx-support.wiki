@@ -70,7 +70,7 @@ on_info = {-dont_have_info} %+add_info =play_sound(sound_name)% sr_idle@end
 
 #### Условие
 
-Пишется в `{}` скобка и нужен для создания проверки выполнения условия, чтобы действия происходили только по его выполнению. То есть, действия будут выполнять только когда условие возвращает `True`, если бы мы поставили между проверками `and` или `&&` _(просто пример для наглядности, для работы ставить между проверками ничего не нужно)_. В нём можно указывать такие вещи как:
+Пишется в `{}` скобка и нужен для создания проверки выполнения условия, чтобы действия происходили только по его выполнению. То есть, действия будут выполнять только когда условие возвращает `True` при логически операторе "И". В нём можно указывать такие вещи как:
 
 * Проверка наличия инфопоршня `+info_name`
 * Проверка отсутствия инфопоршня `-info_name`
@@ -116,7 +116,7 @@ on_info = {-dont_have_info} %+add_info =play_sound(sound_name)% sr_idle@end
 * Значение `st_text`, `true`, `10` и так далее. Можно использовать в некоторых конфигах, когда нужно динамически менять значение параметров. Например как это сделано с заданиями в `task_manager.ltx`
 * Ключевое слово `nil`. Означает "ничего", аналог null из языков программирования. Можно использовать для указания значения или для окончания логики.
 
-#### Особенность
+#### Особенность использования
 
 Главная особенность Condlist в том, что в одном параметре можно указывать сразу несколько Condlist-ов. Например:
 
@@ -125,12 +125,7 @@ on_info = {-dont_have_info} %+add_info =play_sound(sound_name)% sr_idle@end
 on_info = {=hit_by_actor =hitted_on_bone(head_boss:boss_jaw:brow:ear_r:eye_l:eye_r:) -zat_b106_one_shot} %+zat_b106_one_shot +zat_b108_actor_damaged_chimera +zat_b106_ahtung%, {=hit_by_actor !hitted_on_bone(head_boss:boss_jaw:brow:ear_r:eye_l:eye_r:) -zat_b108_actor_damaged_chimera} %+zat_b108_actor_damaged_chimera%
 ```
 
-Это секция из файла `zat_b106_chimera.ltx`. Как мы можем увидеть, в параметре `on_info` есть сразу 2 Condlist:
-
-* `{=hit_by_actor =hitted_on_bone(head_boss:boss_jaw:brow:ear_r:eye_l:eye_r:) -zat_b106_one_shot} %+zat_b106_one_shot +zat_b108_actor_damaged_chimera +zat_b106_ahtung%`
-* `{=hit_by_actor !hitted_on_bone(head_boss:boss_jaw:brow:ear_r:eye_l:eye_r:) -zat_b108_actor_damaged_chimera} %+zat_b108_actor_damaged_chimera%`
-
-Они разделены запятой и делают следующее:
+Это секция из файла `zat_b106_chimera.ltx`. Как мы можем увидеть, в параметре `on_info` есть сразу 2 Condlist. Они разделены запятой и делают следующее:
 
 * Первый Condlist:
     * Условие
