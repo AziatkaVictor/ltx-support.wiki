@@ -134,7 +134,8 @@ on_info = {=hit_by_actor =hitted_on_bone(head_boss:boss_jaw:brow:ear_r:eye_l:eye
         * `-zat_b106_one_shot` - инфо с таким именем отсутствует?
     * Действие
         * `+zat_b106_one_shot` - выдаем инфо с таким названием
-        * `+zat_b108_actor_damaged_chimera +zat_b106_ahtung` - выдаем инфо с таким названием
+        * `+zat_b108_actor_damaged_chimera` - выдаем инфо с таким названием
+        * `+zat_b106_ahtung` - выдаем инфо с таким названием
 * Второй Condlist:
     * Условие
         * `=hit_by_actor` - урон нанёс игрок?
