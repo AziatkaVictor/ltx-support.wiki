@@ -6,4 +6,5 @@
 
 Информация о расширении:
 
+* [Запуск программ из VSCode](https://github.com/AziatkaVictor/ltx-support/wiki/Start-Game-from-VSCode)
 * [Добавление документации](https://github.com/AziatkaVictor/ltx-support/wiki/Documentation)
